@@ -97,8 +97,8 @@
         scroll-x = <15 15>;
         scroll-y = <8 15>;
         scroll-invert-x = <0 0>;
-        scroll-invert-y = <0 0>;     /* 実機で確かめた: 反転なしで合う(超改と同じ) */
-        scroll-no-x = <0 1>;
+        scroll-invert-y = <0 1>;     /* 実機で確かめた: 反転なしで合う(超改と同じ) */
+        scroll-no-x = <0 0>;
         straight-lock = <0 0>;
         tick = <5 5>;
 
