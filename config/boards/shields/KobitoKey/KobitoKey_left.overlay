@@ -1,3 +1,4 @@
+/* コビトコネクト(小人キー)で 2026/12/30 に書き出し。型はファームの 2026-12-11 のファイル(ページで変えられる所だけ差し替え) */
 #include "kobitokey.dtsi"
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <dt-bindings/zmk/keys.h>
@@ -106,27 +107,22 @@
         haptic-scroll = <0>;         /* 無印には振動が無い */
 
         base { layer = <0>; mode = <1 2>; };
-        /* 公開版: 改・超と同じレイヤーの役割(右のボール)。J 長押し(NUMBER)で Ctrl+矢印、K 長押し(FUNCTION)でタブ切替、
-         * P 長押し(SCROLL)でスクロール、Y 長押し(FINE SCROLL)で細かいスクロール */
-        number {
+        layer1 {
+            /* 1 NUMBER */
             layer = <1>;
-            mode = <3 0>;
-            right-bindings = <&kp LC(LEFT)>, <&kp LC(RIGHT)>, <&kp LC(DOWN)>, <&kp LC(UP)>;
+            mode = <3 4>;
+            right-bindings = <&kp LC(LEFT)>, <&kp LC(RIGHT)>, <&kp LC(DOWN)>, <&kp LC(UP)>;   /* 左・右・下・上へ転がしたとき */
         };
-        fn_layer {
+        layer2 {
+            /* 2 FUNCTION */
             layer = <2>;
-            mode = <3 0>;
-            right-bindings = <&kp LC(TAB)>, <&kp LC(LS(TAB))>, <&none>, <&none>;
+            mode = <3 4>;
+            right-bindings = <&kp LC(TAB)>, <&kp LC(LS(TAB))>, <&none>, <&none>;   /* 左・右・下・上へ転がしたとき */
         };
-        mouse { layer = <3>; mode = <1 0>; };
-        scroll { layer = <4>; mode = <2 0>; };
-        fine_scroll {
-            /* スクロールの重さだけ 横 1/35・縦 1/20 に上書き。キーを打つに切り替えたときのキーも残してある */
-            layer = <5>;
-            mode = <2 0>;
-            scroll-x = <35 0>;
-            scroll-y = <20 0>;
-            right-bindings = <&kp LC(LEFT)>, <&kp LC(RIGHT)>, <&kp LC(DOWN)>, <&kp LC(UP)>;
+        layer3 {
+            /* 3 MOUSE */
+            layer = <3>;
+            mode = <1 2>;
         };
     };
 
